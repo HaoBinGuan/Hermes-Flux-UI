@@ -1,0 +1,35 @@
+{
+  "name": "@hermes-flux/studio-biz",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hermes-flux/ui-prototype": "workspace:*",
+    "@hermes-flux/components-sales": "workspace:*",
+    "@hermes-flux/components-catalog": "workspace:*",
+    "@hermes-flux/protocol": "workspace:*",
+    "@hermes-flux/registry": "workspace:*",
+    "@hermes-flux/sdk-react": "workspace:*",
+    "@hermes-flux/sdk-runtime": "workspace:*",
+    "@hermes-flux/ui-mock": "workspace:*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.0.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "@vitest/coverage-v8": "^2.0.4",
+    "jsdom": "^24.1.1",
+    "typescript": "^5.5.3",
+    "vite": "^5.4.21",
+    "vitest": "^2.0.4"
+  }
+}

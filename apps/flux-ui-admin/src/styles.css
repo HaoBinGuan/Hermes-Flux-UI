@@ -1,0 +1,8 @@
+@import "@hermes-flux/ui-prototype/styles/tokens.css";
+@import "@hermes-flux/ui-prototype/styles/shells.css";
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}

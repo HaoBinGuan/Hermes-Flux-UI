@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "composite": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx"
+  },
+  "references": [{ "path": "../sdk-react" }, { "path": "../sdk-runtime" }, { "path": "../protocol" }],
+  "include": ["src/**/*"],
+  "exclude": ["tests", "dist", "node_modules"]
+}

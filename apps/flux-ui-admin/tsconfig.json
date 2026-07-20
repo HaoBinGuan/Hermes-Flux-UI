@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "noEmit": true
+  },
+  "references": [
+    { "path": "../../packages/ui-prototype" },
+    { "path": "../../packages/ui-mock" }
+  ],
+  "include": ["src/**/*"]
+}

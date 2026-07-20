@@ -1,0 +1,11 @@
+{
+  "name": "@hermes-flux/qa-agent",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": { "qa": "audit.ts" },
+  "dependencies": {
+    "zod": "^3.23.8",
+    "picocolors": "^1.0.1"
+  }
+}

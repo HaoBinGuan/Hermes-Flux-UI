@@ -1,0 +1,59 @@
+/* Hermes-Flux UI · prototype tokens (source: plan/hermes-flux-ui-prototypes/tokens.css) */
+:root {
+  --jd-red: #E1251B;
+  --jd-red-deep: #C81623;
+  --jd-red-hover: #F13C33;
+  --jd-red-soft: #FFE9E7;
+  --jd-red-ghost: #FFF5F4;
+  --jd-orange: #FF6A00;
+  --ink-1: #1F1F1F;
+  --ink-2: #333333;
+  --ink-3: #666666;
+  --ink-4: #999999;
+  --ink-5: #BFBFBF;
+  --line: #EDEDED;
+  --line-2: #E5E5E5;
+  --bg: #FFFFFF;
+  --bg-2: #F7F8FA;
+  --bg-3: #FAFAFA;
+  --ok: #22A06B;
+  --warn: #F5A623;
+  --err: #E1251B;
+  --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-m: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-l: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* aliases for legacy design/tokens.css consumers */
+  --bg-1: var(--bg);
+  --radius-sm: var(--radius-s);
+  --radius-md: var(--radius-m);
+  --radius-lg: var(--radius-l);
+  --shadow-sm: var(--shadow-s);
+  --shadow-md: var(--shadow-m);
+  --shadow-lg: var(--shadow-l);
+  --font-family: var(--font);
+  --font-mono: var(--mono);
+
+  /* legacy aliases for SDK demo components and existing app CSS */
+  --flux-color-bg: var(--bg-2);
+  --flux-color-panel: var(--bg);
+  --flux-color-panel-2: var(--bg-3);
+  --flux-color-text: var(--ink-1);
+  --flux-color-muted: var(--ink-3);
+  --flux-color-primary: var(--jd-red);
+  --flux-color-primary-deep: var(--jd-red-deep);
+  --flux-color-primary-soft: var(--jd-red-soft);
+  --flux-color-primary-ghost: var(--jd-red-ghost);
+  --flux-color-up: var(--ok);
+  --flux-color-down: var(--err);
+  --flux-color-flat: var(--ink-4);
+  --flux-color-border: var(--line);
+  --flux-radius: var(--radius-m);
+  --flux-space: 12px;
+  --flux-shadow: var(--shadow-l);
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@hermes-flux/cli",
+  "version": "0.1.0",
+  "description": "Hermes-Flux UI CLI (init/dev/build)",
+  "type": "module",
+  "bin": {
+    "hermes-flux": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "dev": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@hermes-flux/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.11",
+    "@vitest/coverage-v8": "^2.0.4",
+    "tsx": "^4.16.5",
+    "typescript": "^5.5.3",
+    "vitest": "^2.0.4"
+  }
+}

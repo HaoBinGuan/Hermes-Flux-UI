@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "noEmit": true
+  },
+  "references": [
+    { "path": "../../packages/protocol" },
+    { "path": "../../packages/sdk-runtime" },
+    { "path": "../../packages/sdk-react" },
+    { "path": "../../packages/registry" },
+    { "path": "../../packages/components-sales" },
+    { "path": "../../packages/ui-mock" }
+  ],
+  "include": ["src/**/*", "tests/**/*"]
+}
