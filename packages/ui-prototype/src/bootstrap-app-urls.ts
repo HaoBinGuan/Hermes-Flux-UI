@@ -2,7 +2,7 @@ import { configureAppUrls, type AppUrls } from "./app-links.js";
 
 /** Canonical Vercel production origins — keep in sync with Vercel project names. */
 export const VERCEL_APP_URLS = {
-  chat: "https://hermes-flux-ui-chat-demo.vercel.app",
+  chat: "https://hermes-flux-ui-chat-demo-ivory.vercel.app",
   studio: "https://hermes-flux-ui-studio.vercel.app",
   studioBiz: "https://hermes-flux-ui-studio-biz.vercel.app",
   web: "https://flux-ui-web.vercel.app",
