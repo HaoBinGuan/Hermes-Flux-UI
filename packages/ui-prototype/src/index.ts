@@ -13,4 +13,5 @@ export { MetricKpiRow, type MetricKpiRowProps, type KpiItem } from "./MetricKpiR
 export { DataTable, type DataTableProps, type DataTableColumn } from "./DataTable.js";
 export { HeroSection, type HeroSectionProps } from "./HeroSection.js";
 export { APP_URLS, productNavLinks, configureAppUrls, resolveAppUrls, DEFAULT_APP_URLS, type AppNavContext, type AppUrls } from "./app-links.js";
-export { bootstrapAppUrls, VERCEL_APP_URLS, type AppUrlEnv } from "./bootstrap-app-urls.js";
+export { bootstrapAppUrls, type AppUrlEnv } from "./bootstrap-app-urls.js";
+export { VERCEL_APP_URLS, isLocalDevHost, shouldUseProductionAppUrls } from "./production-urls.js";

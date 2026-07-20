@@ -5,7 +5,7 @@ import { bootstrapAppUrls } from '@hermes-flux/ui-prototype';
 import App from './App.js';
 import './styles.css';
 
-bootstrapAppUrls(import.meta.env, import.meta.env.PROD);
+bootstrapAppUrls(import.meta.env);
 
 const el = document.getElementById('root');
 if (!el) throw new Error('root not found');

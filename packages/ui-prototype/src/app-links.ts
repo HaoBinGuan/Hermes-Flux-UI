@@ -1,4 +1,5 @@
 import type { NavLink } from "./AppTopNav.js";
+import { shouldUseProductionAppUrls, VERCEL_APP_URLS } from "./production-urls.js";
 
 /** Default dev ports — align with playwright.config.ts and STATUS.md */
 export const DEFAULT_APP_URLS = {
@@ -20,23 +21,52 @@ export function resolveAppUrls(overrides?: Partial<AppUrls>): AppUrls {
 
 /** Lazy singleton — apps may call `configureAppUrls()` at bootstrap. */
 let configured: AppUrls = { ...DEFAULT_APP_URLS };
+let urlsResolved = false;
+
+function ensureAppUrlsResolved(): void {
+  if (urlsResolved) return;
+  urlsResolved = true;
+  if (shouldUseProductionAppUrls()) {
+    configured = { ...VERCEL_APP_URLS };
+  }
+}
 
 export function configureAppUrls(overrides: Partial<AppUrls>): void {
-  configured = resolveAppUrls(overrides);
+  ensureAppUrlsResolved();
+  configured = resolveAppUrls({ ...configured, ...overrides });
+  urlsResolved = true;
 }
 
 export const APP_URLS = {
-  chat: () => configured.chat,
-  studio: () => configured.studio,
-  studioBiz: () => configured.studioBiz,
-  web: () => configured.web,
-  admin: () => configured.admin,
-  devCenter: () => `${configured.admin}/devcenter`,
-  observatory: () => `${configured.admin}/observatory`,
-  marketplace: () => `${configured.web}/marketplace`,
-  docs: () => `${configured.web}/docs`,
-  landing: () => configured.web,
-  gateway: () => configured.gateway,
+  chat: () => {
+    ensureAppUrlsResolved();
+    return configured.chat;
+  },
+  studio: () => {
+    ensureAppUrlsResolved();
+    return configured.studio;
+  },
+  studioBiz: () => {
+    ensureAppUrlsResolved();
+    return configured.studioBiz;
+  },
+  web: () => {
+    ensureAppUrlsResolved();
+    return configured.web;
+  },
+  admin: () => {
+    ensureAppUrlsResolved();
+    return configured.admin;
+  },
+  devCenter: () => `${APP_URLS.admin()}/devcenter`,
+  observatory: () => `${APP_URLS.admin()}/observatory`,
+  marketplace: () => `${APP_URLS.web()}/marketplace`,
+  docs: () => `${APP_URLS.web()}/docs`,
+  landing: () => APP_URLS.web(),
+  gateway: () => {
+    ensureAppUrlsResolved();
+    return configured.gateway;
+  },
 } as const;
 
 export type AppNavContext = "web" | "chat" | "studio" | "studio-biz" | "admin";

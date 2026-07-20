@@ -8,7 +8,7 @@ import '@hermes-flux/ui-prototype/styles/shells.css';
 import '@hermes-flux/components-catalog/styles.css';
 import './styles.css';
 
-bootstrapAppUrls(import.meta.env, import.meta.env.PROD);
+bootstrapAppUrls(import.meta.env);
 
 const el = document.getElementById('root');
 if (!el) throw new Error('root not found');
