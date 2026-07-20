@@ -1,18 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { AppTopNav, configureAppUrls, productNavLinks } from '@hermes-flux/ui-prototype';
+import { AppTopNav, productNavLinks } from '@hermes-flux/ui-prototype';
 import './WebLayout.css';
-
-configureAppUrls(
-  Object.fromEntries(
-    Object.entries({
-      chat: import.meta.env.VITE_CHAT_URL,
-      studio: import.meta.env.VITE_STUDIO_URL,
-      web: import.meta.env.VITE_WEB_URL,
-      admin: import.meta.env.VITE_ADMIN_URL,
-    }).filter(([, v]) => typeof v === 'string' && v.length > 0),
-  ) as Partial<import('@hermes-flux/ui-prototype').AppUrls>,
-);
 
 export function WebLayout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();

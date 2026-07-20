@@ -10,14 +10,16 @@ export const DEFAULT_APP_URLS = {
   gateway: "ws://127.0.0.1:8787/flux",
 } as const;
 
-export type AppUrls = typeof DEFAULT_APP_URLS;
+export type AppUrls = {
+  [K in keyof typeof DEFAULT_APP_URLS]: string;
+};
 
 export function resolveAppUrls(overrides?: Partial<AppUrls>): AppUrls {
-  return { ...DEFAULT_APP_URLS, ...overrides };
+  return { ...DEFAULT_APP_URLS, ...overrides } as AppUrls;
 }
 
 /** Lazy singleton — apps may call `configureAppUrls()` at bootstrap. */
-let configured: AppUrls = DEFAULT_APP_URLS;
+let configured: AppUrls = { ...DEFAULT_APP_URLS };
 
 export function configureAppUrls(overrides: Partial<AppUrls>): void {
   configured = resolveAppUrls(overrides);

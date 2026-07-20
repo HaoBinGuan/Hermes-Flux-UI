@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { APP_URLS } from '@hermes-flux/ui-prototype';
 import './v09.css';
 
 // Per-document feedback is persisted locally so a 👍 / 👎 vote survives
@@ -118,15 +119,15 @@ export function Docs() {
 
           <div className="side-title">开发者工具</div>
           <a className="side-item" href="https://github.com/nousresearch" target="_blank" rel="noreferrer"><span className="icon">💻</span>Card CLI</a>
-          <a className="side-item" href="http://localhost:5174" target="_blank" rel="noreferrer"><span className="icon">🎛</span>Studio CLI</a>
+          <a className="side-item" href={APP_URLS.studio()} target="_blank" rel="noreferrer"><span className="icon">🎛</span>Studio CLI</a>
           <a className="side-item" href="https://github.com/nousresearch" target="_blank" rel="noreferrer"><span className="icon">🔧</span>Plugin CLI</a>
           <a className="side-item" href="#events"><span className="icon">🧪</span>Dev Override CLI</a>
           <a className="side-item" href="https://github.com/nousresearch" target="_blank" rel="noreferrer"><span className="icon">🤖</span>MCP Server</a>
 
           <div className="side-title">FluxUI Studio</div>
-          <a className="side-item" href="http://localhost:5174" target="_blank" rel="noreferrer"><span className="icon">🎨</span>组件配置面板</a>
-          <a className="side-item" href="http://localhost:5174" target="_blank" rel="noreferrer"><span className="icon">📊</span>数据绑定</a>
-          <a className="side-item" href="http://localhost:5181/devcenter" target="_blank" rel="noreferrer"><span className="icon">🚦</span>提交审核</a>
+          <a className="side-item" href={APP_URLS.studio()} target="_blank" rel="noreferrer"><span className="icon">🎨</span>组件配置面板</a>
+          <a className="side-item" href={APP_URLS.studioBiz()} target="_blank" rel="noreferrer"><span className="icon">📊</span>数据绑定</a>
+          <a className="side-item" href={APP_URLS.devCenter()} target="_blank" rel="noreferrer"><span className="icon">🚦</span>提交审核</a>
         </aside>
 
         <main className="doc">

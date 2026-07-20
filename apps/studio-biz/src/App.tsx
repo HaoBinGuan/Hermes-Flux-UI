@@ -14,6 +14,7 @@ import { registerCatalogComponents, CATALOG_COMPONENTS } from '@hermes-flux/comp
 import type { StreamEvent } from '@hermes-flux/protocol';
 import { EVENT_KIND } from '@hermes-flux/protocol';
 import { dataSources, findDataSource, type MockDataSource } from '@hermes-flux/ui-mock';
+import { APP_URLS } from '@hermes-flux/ui-prototype';
 import { defaultsFor } from './defaults.js';
 
 /**
@@ -764,9 +765,7 @@ export default function App() {
         layout: 'grid',
         order: cardOrder,
       });
-      const studioBase =
-        (import.meta.env['VITE_STUDIO_URL'] as string | undefined) ??
-        'http://127.0.0.1:5174';
+      const studioBase = APP_URLS.studio();
       // Cross-origin sessionStorage isn't shared, so we still hand the
       // schema over as a query param. Use a compact key (`preview`) and
       // rely on encodeURIComponent alone; older Studio revisions accept
